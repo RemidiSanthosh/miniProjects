@@ -60,15 +60,15 @@ INSERT INTO IssuedBooks (Book_ID, Student_RollNo, IssueDate, ReturnDate) VALUES
 (1145, 107, '2026-04-18', NULL),
 (1190, 108, '2022-10-15', NULL);
 
-select * from Books;
-select * from Students;
-select * from IssuedBooks;
+SELECT * from Books;
+SELECT * from Students;
+SELECT * from IssuedBooks;
 
 -- 1)Overdue Logic
 SELECT * FROM Students
 LEFT JOIN IssuedBooks 
 on Students.Student_RollNo = IssuedBooks.Student_RollNo
-where DATEDIFF(CURDATE(),IssuedBooks.IssueDate) > 14 AND ReturnDate is NULL;
+WHERE DATEDIFF(CURDATE(),IssuedBooks.IssueDate) > 14 AND ReturnDate is NULL;
 
 -- 2)Popular Books
 SELECT b.Book_Genre, COUNT(*) AS Total_Borrowed
